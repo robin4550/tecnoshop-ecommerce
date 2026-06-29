@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoShop | Tienda Online Futurista</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        /* 🌌 ANIMACIÓN DIAGONAL DEL DEGRADADO DE FONDO */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🚀 FONDO CON CUADRÍCULA NEÓN COMPLETAMENTE VISIBLE */
+        body { 
+            background-color: #050811;
+            background-image: 
+                linear-gradient(rgba(6, 182, 212, 0.15) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1.5px, transparent 1.5px),
+                radial-gradient(circle at 50% 10%, #2e0854 0%, transparent 50%),
+                linear-gradient(135deg, #050811 0%, #0d0b21 40%, #1a0624 100%);
+            background-size: 50px 50px, 50px 50px, 100% 100%, 200% 200%;
+            animation: gradientMove 15s ease infinite;
+            background-attachment: fixed;
+            padding: 20px; 
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        
+        /* CABECERA CON EFECTO CRISTAL Y BORDE NEÓN */
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 30px; 
+            background: rgba(13, 14, 33, 0.6); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            border-radius: 16px; 
+            max-width: 1200px;
+            margin: 0 auto 40px auto; 
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2); 
+        }
+        h1 { 
+            color: #f8fafc; 
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.8);
+        }
+        
+        /* Botón del Carrito Cyberpunk */
+        .cart-btn { 
+            background: linear-gradient(90deg, #00f2fe, #4facfe); 
+            color: #050811; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 10px; 
+            font-weight: 800; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            transition: all 0.3s ease;
+        }
+        .cart-btn:hover { 
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.9);
+        }
+
+        /* Contenedor Grid */
+        #products-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            gap: 25px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        
+        /* 🚨 TARJETAS BLANCAS CON ALTO CONTRASTE Y RESPLANDOR AL PASAR EL MOUSE */
+        .card { 
+            background: rgba(255, 255, 255, 0.96); /* Blanco brillante para que se vean perfectamente */
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            border-color: #00f2fe; 
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.5); /* Resplandor neón exterior */
+        }
+        
+        .product-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.6s ease; }
+        .card:hover .product-img { transform: scale(1.06); }
+
+        .card-body { padding: 22px; display: flex; flex-direction: column; flex-grow: 1; }
+        
+        /* Textos oscuros dentro de la tarjeta para máxima lectura */
+        .product-title { font-size: 20px; color: #0f172a; margin-bottom: 8px; font-weight: 700; letter-spacing: 0.3px; }
+        .product-desc { color: #475569; font-size: 14px; margin-bottom: 22px; flex-grow: 1; line-height: 1.5; }
+        .product-price { font-size: 24px; font-weight: 800; color: #059669; margin-bottom: 8px; }
+        .product-stock { color: #64748b; font-size: 13px; margin-bottom: 18px; font-weight: 600; }
+        
+        /* Botones de acción llamativos */
+        .btn-add { 
+            background: #0f172a; 
+            color: #ffffff; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 10px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            cursor: pointer; 
+            transition: all 0.25s ease; 
+            width: 100%; 
+        }
+        .btn-add:hover { 
+            background: #00f2fe; 
+            color: #050811;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+        .btn-add:disabled { 
+            background: #cbd5e1; 
+            color: #94a3b8; 
+            cursor: not-allowed; 
+            box-shadow: none;
+        }
+
+        /* NOTIFICACIÓN FLOTANTE (TOAST) */
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(90deg, #00ffaa, #00bfa5);
+            color: #050811;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0, 255, 170, 0.4);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>💻 TecnoShop</h1>
+        <button class="cart-btn">
+            🛒 Carrito (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main id="products-container"></main>
+
+    <div id="toast">🛒 ¡Producto añadido!</div>
+
+    <script>
+        let cart = [];
+
+        async function loadProducts() {
+            try {
+                const res = await fetch("http://localhost:3000/products");
+                if (!res.ok) throw new Error("Error en el servidor");
+
+                const products = await res.json();
+                const container = document.getElementById("products-container");
+                container.innerHTML = "";
+
+                products.forEach(product => {
+                    let nombreFoto = "placeholder";
+                    if (product.name === "Laptop Lenovo") nombreFoto = "laptop";
+                    else if (product.name === "Mouse Gamer") nombreFoto = "mouse";
+                    else if (product.name === "Teclado Mecánico") nombreFoto = "teclado";
+                    else if (product.name === "Monitor Samsung") nombreFoto = "monitor";
+
+                    const imgUrl = "http://localhost:3000/assets/" + nombreFoto + ".jpg";
+
+                    container.innerHTML += `
+                        <div class="card">
+                            <img src="${imgUrl}" class="product-img" onerror="this.onerror=null; this.src='https://placeholder.com';" alt="${product.name}">
+                            <div class="card-body">
+                                <h3 class="product-title">${product.name}</h3>
+                                <p class="product-desc">${product.description}</p>
+                                <p class="product-price">$${Number(product.price).toLocaleString('es-CO')}</p>
+                                <p class="product-stock">⚡ STOCK: ${product.stock} UNIDADES</p>
+                                
+                                <button class="btn-add" 
+                                        onclick="addToCart('${product.name}', ${product.price}, ${product.stock})"
+                                        ${product.stock === 0 ? 'disabled' : ''}>
+                                    ${product.stock === 0 ? 'Agotado' : 'Añadir al carrito'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+            } catch (error) {
+                console.error("Error cargando productos:", error);
+                document.getElementById("products-container").innerHTML = `<p style="color:#ef4444; text-align:center; width:100%; font-weight:bold;">Error al conectar con la tienda.</p>`;
+            }
+        }
+
+        function addToCart(name, price, stock) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= stock) {
+                    showToast("⚠️ ¡Límite de stock alcanzado!");
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`🛒 ¡${name} añadido!`);
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById("cart-count").textContent = totalItems;
+        }
+
+        function showToast(mensaje) {
+            const toast = document.getElementById("toast");
+            toast.textContent = mensaje;
+            toast.classList.add("show");
+            
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>
